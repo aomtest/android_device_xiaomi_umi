@@ -127,3 +127,7 @@ ifeq ($(filter packages/apps/XiaomiParts,$(PRODUCT_SOONG_NAMESPACES)),)
 PRODUCT_SOONG_NAMESPACES += packages/apps/XiaomiParts
 endif
 PRODUCT_PACKAGES += UmiVoiceBoost
+
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/rootdir/etc/init/clo_umi_boot_milestones.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/clo_umi_boot_milestones.rc
+
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/rootdir/etc/init/init.clo_umi_ncm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.clo_umi_ncm.rc
