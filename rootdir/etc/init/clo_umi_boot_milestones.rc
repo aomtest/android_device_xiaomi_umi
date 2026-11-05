@@ -1,0 +1,14 @@
+# CLO-UMI-353: Non-invasive second-stage boot milestones.
+# Vendor init files are imported after first-stage mounts, so absence of
+# these markers is not proof that the kernel never started.
+on post-fs
+    write /dev/kmsg CLO_UMI_353_POST_FS
+
+on post-fs-data
+    write /dev/kmsg CLO_UMI_353_POST_FS_DATA
+
+on boot
+    write /dev/kmsg CLO_UMI_353_BOOT
+
+on property:sys.boot_completed=1
+    write /dev/kmsg CLO_UMI_353_BOOT_COMPLETED

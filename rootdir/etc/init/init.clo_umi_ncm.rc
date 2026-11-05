@@ -1,0 +1,14 @@
+# CLO-UMI-354: opt-in USB NCM + ADB for SM8250, Android second stage only.
+# Not enabled by default. Activation requires sys.usb.config=ncm,adb.
+# Designed for a dedicated userdebug diagnostic build; SELinux/HAL review pending.
+# The kernel must have CONFIG_USB_CONFIGFS_NCM=y and USB ConfigFS mounted.
+on property:sys.usb.config=ncm,adb && property:sys.usb.configfs=1
+    start adbd
+
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=ncm,adb && property:sys.usb.configfs=1
+    mkdir /config/usb_gadget/g1/functions/ncm.usb0
+    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "ncm_adb"
+    symlink /config/usb_gadget/g1/functions/ncm.usb0 /config/usb_gadget/g1/configs/b.1/f1
+    symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
